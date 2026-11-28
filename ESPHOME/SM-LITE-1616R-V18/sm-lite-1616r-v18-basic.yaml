@@ -13,6 +13,8 @@ ota:
 substitutions:
   name: sm-lite-1616r
   friendly_name: sm-lite-1616r
+  # Vittil (https://vittil.io): the project key from Settings in the Vittil app, yours to set.
+  vittil_project_key: ecr_your_project_key
 
 # DATA
 esphome:
@@ -36,8 +38,20 @@ esp32:
     type: arduino
 
 # LOGING LEVEL / LOGOWANIE
-#logger:
+# Vittil keeps the last log lines with each crash report, so the logger is on.
+logger:
 #  level: DEBUG
+
+# Vittil: crash reports from ESP32 devices in the field (https://vittil.io).
+# When the controller crashes, the full coredump uploads on the next boot and
+# is decoded against this build's ELF: cause, backtrace with file and line, the
+# task, registers and the last log lines. One external component, one key.
+external_components:
+  - source: github://vittil-io/vittil
+    components: [vittil]
+
+vittil:
+  project_key: ${vittil_project_key}
 
 # 1WIRE
 one_wire:
